@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cinema-app
+  labels:
+    app: cinema-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cinema-app
+  template:
+    metadata:
+      labels:
+        app: cinema-app
+    spec:
+      containers:
+        - name: cinema-app
+          image: cinema-app:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: REDIS_ADDR
+              value: redis:6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cinema-app
+spec:
+  selector:
+    app: cinema-app
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cinema-redis
+  labels:
+    app: cinema-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cinema-redis
+  template:
+    metadata:
+      labels:
+        app: cinema-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cinema-redis
+spec:
+  selector:
+    app: cinema-redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+      protocol: TCP
+  type: ClusterIP

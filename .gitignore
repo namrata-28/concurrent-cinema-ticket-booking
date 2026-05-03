@@ -1,0 +1,21 @@
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Dependency directories
+vendor/
+
+# Local environment
+.env
+
+# Docker
+**/tmp
+
+# IDE files
+.vscode/
+
+# Local backup file
+README_backup.md
